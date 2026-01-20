@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Craigslist Scraper</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Craigslist Scraper</h1>
+
+        <div class="controls">
+            <button id="scanBtn" class="primary-btn">Scan Page</button>
+            <div style="margin-top: 8px;">
+                <button id="clearBtn" class="secondary-btn" style="background-color: #e84118;">Clear Data</button>
+            </div>
+        </div>
+
+        <div class="settings-area">
+            <label for="webhookUrl">Google Apps Script URL:</label>
+            <input type="text" id="webhookUrl" placeholder="https://script.google.com/macros/s/..." />
+            <button id="saveSettingsBtn" class="secondary-btn">Save</button>
+            <span id="saveStatus" class="status-msg"></span>
+        </div>
+
+        <div class="last-record-area" style="background: #f1f2f6; padding: 10px; margin-bottom: 10px; border-radius: 4px; border: 1px solid #ced6e0;">
+            <strong style="display: block; font-size: 12px; color: #57606f; margin-bottom: 4px;">Last Record Scanned:</strong>
+            <div id="lastRecordTitle" style="font-weight: bold; color: #2f3640; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">(None)</div>
+        </div>
+
+        <div class="preview-area">
+            <h2>Preview (<span id="itemCount">0</span> items)</h2>
+            <div class="table-wrapper">
+                <table id="resultsTable">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Price</th>
+                            <th>Link</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Rows will be injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="footer-controls">
+            <button id="exportBtn" class="action-btn" disabled>Export to Sheets</button>
+            <div id="exportStatus" class="status-msg"></div>
+        </div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+
+</html>
