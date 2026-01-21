@@ -13,6 +13,15 @@ export class Ship extends Entity {
         this.canShoot = true;
         this.shootCooldown = 15;
         this.currentCooldown = 0;
+
+        // Invulnerability
+        this.invulnerable = false;
+        this.invulnerableTimer = 0;
+    }
+
+    setInvulnerable(duration) {
+        this.invulnerable = true;
+        this.invulnerableTimer = duration;
     }
 
     update(width, height, input) {
@@ -37,6 +46,14 @@ export class Ship extends Entity {
 
         // Physics Update
         super.update(width, height);
+
+        // Invulnerability Timer
+        if (this.invulnerable) {
+            this.invulnerableTimer -= 16; // Approx 60fps
+            if (this.invulnerableTimer <= 0) {
+                this.invulnerable = false;
+            }
+        }
 
         // Shooting
         if (this.currentCooldown > 0) this.currentCooldown--;
@@ -63,6 +80,14 @@ export class Ship extends Entity {
         ctx.translate(this.pos.x, this.pos.y);
         ctx.rotate(this.rotation);
 
+        // Blink if invulnerable
+        if (this.invulnerable) {
+            // Blink every 200ms
+            if (Math.floor(Date.now() / 200) % 2 === 0) {
+                ctx.globalAlpha = 0.5;
+            }
+        }
+
         ctx.strokeStyle = '#0ff'; // Cyan Ship
         ctx.shadowColor = '#0ff';
         ctx.shadowBlur = 10;
@@ -87,5 +112,7 @@ export class Ship extends Entity {
         }
 
         ctx.restore();
+        // Reset alpha
+        ctx.globalAlpha = 1.0;
     }
 }

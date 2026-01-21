@@ -12,12 +12,13 @@ export class Game {
         this.height = this.canvas.height;
 
         this.input = new InputHandler();
-        this.input = new InputHandler();
+
         this.sound = null; // Initialize lazily to prevent constructor errors
 
         // Game State
         this.state = 'START'; // START, PLAYING, GAME_OVER
         this.score = 0;
+        this.highScore = parseInt(localStorage.getItem('asteroids_high_score')) || 0;
         this.lives = 3;
         this.level = 1;
 
@@ -29,6 +30,7 @@ export class Game {
 
         // DOM Elements
         this.scoreEl = document.getElementById('score');
+        this.highScoreEl = document.getElementById('high-score');
         this.livesEl = document.getElementById('lives');
         this.startScreen = document.getElementById('start-screen');
         this.gameOverScreen = document.getElementById('game-over-screen');
@@ -90,6 +92,7 @@ export class Game {
         this.bullets = [];
         this.particles = [];
         this.ship = new Ship(this.width / 2, this.height / 2);
+        this.ship.setInvulnerable(3000); // 3 seconds of safety
 
         this.updateUI();
         this.startScreen.classList.add('hidden');
@@ -187,6 +190,7 @@ export class Game {
         if (this.ship && !this.ship.isDead) {
             for (const ast of this.asteroids) {
                 if (this.ship.collidesWith(ast)) {
+                    if (this.ship.invulnerable) continue;
                     this.killShip();
                     break;
                 }
@@ -212,6 +216,7 @@ export class Game {
             setTimeout(() => {
                 if (this.state === 'PLAYING') {
                     this.ship = new Ship(this.width / 2, this.height / 2);
+                    this.ship.setInvulnerable(3000);
                     // Safe entry? Maybe invulnerability later.
                 }
             }, 2000);
@@ -223,11 +228,19 @@ export class Game {
     gameOver() {
         this.state = 'GAME_OVER';
         this.finalScoreEl.textContent = this.score;
+
+        if (this.score > this.highScore) {
+            this.highScore = this.score;
+            localStorage.setItem('asteroids_high_score', this.highScore);
+            this.updateUI();
+        }
+
         this.gameOverScreen.classList.remove('hidden');
     }
 
     updateUI() {
         this.scoreEl.innerText = `SCORE: ${this.score.toString().padStart(5, '0')}`;
+        this.highScoreEl.innerText = `HIGH SCORE: ${this.highScore.toString().padStart(5, '0')}`;
         this.livesEl.innerText = `LIVES: ${this.lives}`;
     }
 
