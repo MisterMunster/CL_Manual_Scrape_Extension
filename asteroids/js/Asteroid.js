@@ -10,13 +10,13 @@ export class Asteroid extends Entity {
         // Customize properties based on size
         if (this.size === 3) {
             this.radius = 40;
-            this.vel = Vector.fromAngle(Math.random() * Math.PI * 2).mult(1.5 * this.speedMultiplier);
+            this.vel = Vector.fromAngle(Math.random() * Math.PI * 2).mult(0.8 * this.speedMultiplier);
         } else if (this.size === 2) {
             this.radius = 25;
-            this.vel = Vector.fromAngle(Math.random() * Math.PI * 2).mult(2.5 * this.speedMultiplier);
+            this.vel = Vector.fromAngle(Math.random() * Math.PI * 2).mult(1.5 * this.speedMultiplier);
         } else {
             this.radius = 15;
-            this.vel = Vector.fromAngle(Math.random() * Math.PI * 2).mult(3.5 * this.speedMultiplier);
+            this.vel = Vector.fromAngle(Math.random() * Math.PI * 2).mult(2.0 * this.speedMultiplier);
         }
 
         this.totalPoints = Math.floor(Math.random() * 5 + 7);

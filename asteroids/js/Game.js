@@ -29,8 +29,8 @@ export class Game {
         this.particles = [];
 
         // DOM Elements
-        this.scoreEl = document.getElementById('score');
-        this.highScoreEl = document.getElementById('high-score');
+        this.scoreEl = document.getElementById('score-value');
+        this.highScoreEl = document.getElementById('high-score-value');
         this.livesEl = document.getElementById('lives');
         this.startScreen = document.getElementById('start-screen');
         this.gameOverScreen = document.getElementById('game-over-screen');
@@ -115,8 +115,9 @@ export class Game {
         const baseCount = 3;
         const count = baseCount + this.level;
 
-        // Speed multiplier: 1.0 at lvl 1 -> 2.0 at lvl 20 (example linear increase)
-        const speedMultiplier = 1 + (this.level - 1) * 0.05;
+        // Speed multiplier: 1.0 at lvl 1 -> 3.85 at lvl 20
+        // (starts with lower base speeds, so we need higher multiplier to catch up)
+        const speedMultiplier = 1 + (this.level - 1) * 0.15;
 
         for (let i = 0; i < count; i++) {
             let x, y;
@@ -279,8 +280,8 @@ export class Game {
     }
 
     updateUI() {
-        this.scoreEl.innerText = `SCORE: ${this.score.toString().padStart(5, '0')}`;
-        this.highScoreEl.innerText = `HIGH SCORE: ${this.highScore.toString().padStart(5, '0')}`;
+        this.scoreEl.innerText = this.score.toString().padStart(5, '0');
+        this.highScoreEl.innerText = this.highScore.toString().padStart(5, '0');
         this.livesEl.innerText = `LIVES: ${this.lives}`;
     }
 

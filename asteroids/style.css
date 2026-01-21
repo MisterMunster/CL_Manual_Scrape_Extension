@@ -61,12 +61,36 @@ canvas:focus {
 
 /* Allow interaction with screens if we add buttons later, 
    but for now, let clicks pass through to canvas or body */
-#score {
+#score-container {
     position: absolute;
     top: 20px;
     left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
     font-size: 1.2rem;
     text-shadow: 0 0 5px var(--neon-blue);
+}
+
+#high-score-container {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 1.2rem;
+    text-shadow: 0 0 5px var(--neon-blue);
+}
+
+#score-value,
+#high-score-value {
+    display: inline-block;
+    min-width: 120px;
+    text-align: right;
+    font-family: monospace;
+    /* Ensure fixed width chars */
 }
 
 #lives {

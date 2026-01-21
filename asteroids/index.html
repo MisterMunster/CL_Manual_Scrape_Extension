@@ -12,8 +12,14 @@
     <div id="game-container">
         <canvas id="gameCanvas" tabindex="0"></canvas>
         <div id="ui-layer">
-            <div id="score">SCORE: 00000</div>
-            <div id="high-score">HIGH SCORE: 00000</div>
+            <div id="score-container">
+                <span class="label">SCORE</span>
+                <span id="score-value">00000</span>
+            </div>
+            <div id="high-score-container">
+                <span class="label">HIGH SCORE</span>
+                <span id="high-score-value">00000</span>
+            </div>
             <div id="lives">LIVES: 3</div>
             <div id="start-screen" class="screen">
                 <h1>ASTEROIDS</h1>
