@@ -2,20 +2,21 @@ import { Entity } from './Entity.js';
 import { Vector } from './Vector.js';
 
 export class Asteroid extends Entity {
-    constructor(x, y, size = 3) { // size: 3 (Large), 2 (Medium), 1 (Small)
+    constructor(x, y, size = 3, speedMultiplier = 1) { // size: 3 (Large), 2 (Medium), 1 (Small)
         super(x, y);
         this.size = size;
+        this.speedMultiplier = speedMultiplier;
 
         // Customize properties based on size
         if (this.size === 3) {
             this.radius = 40;
-            this.vel = Vector.fromAngle(Math.random() * Math.PI * 2).mult(1.5);
+            this.vel = Vector.fromAngle(Math.random() * Math.PI * 2).mult(1.5 * this.speedMultiplier);
         } else if (this.size === 2) {
             this.radius = 25;
-            this.vel = Vector.fromAngle(Math.random() * Math.PI * 2).mult(2.5);
+            this.vel = Vector.fromAngle(Math.random() * Math.PI * 2).mult(2.5 * this.speedMultiplier);
         } else {
             this.radius = 15;
-            this.vel = Vector.fromAngle(Math.random() * Math.PI * 2).mult(3.5);
+            this.vel = Vector.fromAngle(Math.random() * Math.PI * 2).mult(3.5 * this.speedMultiplier);
         }
 
         this.totalPoints = Math.floor(Math.random() * 5 + 7);
@@ -58,7 +59,7 @@ export class Asteroid extends Entity {
         const count = 2; // Split into 2
         const children = [];
         for (let i = 0; i < count; i++) {
-            children.push(new Asteroid(this.pos.x, this.pos.y, newSize));
+            children.push(new Asteroid(this.pos.x, this.pos.y, newSize, this.speedMultiplier));
         }
         return children;
     }

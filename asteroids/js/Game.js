@@ -16,7 +16,7 @@ export class Game {
         this.sound = null; // Initialize lazily to prevent constructor errors
 
         // Game State
-        this.state = 'START'; // START, PLAYING, GAME_OVER
+        this.state = 'START'; // START, PLAYING, GAME_OVER, GAME_WIN
         this.score = 0;
         this.highScore = parseInt(localStorage.getItem('asteroids_high_score')) || 0;
         this.lives = 3;
@@ -36,6 +36,10 @@ export class Game {
         this.gameOverScreen = document.getElementById('game-over-screen');
         this.finalScoreEl = document.getElementById('final-score');
 
+        // Win Screen elements
+        this.winScreen = document.getElementById('win-screen');
+        this.winScoreEl = document.getElementById('win-score');
+
         // Handling Resizing
         window.addEventListener('resize', () => this.resize());
         this.resize();
@@ -47,7 +51,7 @@ export class Game {
         // Listen for start
         const startAction = () => {
             this.canvas.focus();
-            if (this.state === 'START' || this.state === 'GAME_OVER') {
+            if (this.state === 'START' || this.state === 'GAME_OVER' || this.state === 'GAME_WIN') {
                 this.initAudio();
                 this.startGame();
             }
@@ -97,6 +101,7 @@ export class Game {
         this.updateUI();
         this.startScreen.classList.add('hidden');
         this.gameOverScreen.classList.add('hidden');
+        this.winScreen.classList.add('hidden');
 
         this.spawnAsteroids();
     }
@@ -104,7 +109,15 @@ export class Game {
     spawnAsteroids() {
         // Clear existing asteroids or just add more? Classic clears and respawns.
         // Let's spawn near the edges to avoid cheap deaths
-        const count = 3 + this.level;
+        // Level progression:
+        // Level 1: 4 asteroids
+        // Level 20: More asteroids
+        const baseCount = 3;
+        const count = baseCount + this.level;
+
+        // Speed multiplier: 1.0 at lvl 1 -> 2.0 at lvl 20 (example linear increase)
+        const speedMultiplier = 1 + (this.level - 1) * 0.05;
+
         for (let i = 0; i < count; i++) {
             let x, y;
             // Pick a random edge
@@ -115,7 +128,7 @@ export class Game {
                 x = Math.random() * this.width;
                 y = Math.random() < 0.5 ? 0 : this.height;
             }
-            this.asteroids.push(new Asteroid(x, y, 3));
+            this.asteroids.push(new Asteroid(x, y, 3, speedMultiplier));
         }
     }
 
@@ -157,8 +170,12 @@ export class Game {
 
         // 6. Level Progression
         if (this.asteroids.length === 0) {
-            this.level++;
-            this.spawnAsteroids();
+            if (this.level >= 20) {
+                this.gameWin();
+            } else {
+                this.level++;
+                this.spawnAsteroids();
+            }
         }
     }
 
@@ -174,7 +191,16 @@ export class Game {
                     const newAsteroids = this.asteroids[j].breakApart();
                     this.asteroids.splice(j, 1, ...newAsteroids);
 
+                    const oldScoreGroup = Math.floor(this.score / 10000);
                     this.score += 100;
+                    const newScoreGroup = Math.floor(this.score / 10000);
+
+                    if (newScoreGroup > oldScoreGroup) {
+                        this.lives++;
+                        // Optional: Play extra life sound
+                        if (this.sound) this.sound.playShoot(); // Reuse shoot sound or add new one
+                    }
+
                     this.updateUI();
 
                     bulletHit = true;
@@ -236,6 +262,20 @@ export class Game {
         }
 
         this.gameOverScreen.classList.remove('hidden');
+    }
+
+    gameWin() {
+        this.state = 'GAME_WIN';
+        this.winScoreEl.textContent = this.score;
+        this.ship.isDead = true; // Stop rendering/movement
+
+        if (this.score > this.highScore) {
+            this.highScore = this.score;
+            localStorage.setItem('asteroids_high_score', this.highScore);
+            this.updateUI();
+        }
+
+        this.winScreen.classList.remove('hidden');
     }
 
     updateUI() {
