@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+*.pyc
+service_account.json
+service_account_dummy.json
+config.json
+*.DS_Store
+asteroids/
